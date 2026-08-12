@@ -1,0 +1,30 @@
+{
+  "name": "gst-suite-desktop",
+  "version": "3.0.0",
+  "description": "GST Suite — desktop edition with real, unrestricted local file storage",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.gstsuite.desktop",
+    "productName": "GST Suite",
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*"
+    ]
+  }
+}
